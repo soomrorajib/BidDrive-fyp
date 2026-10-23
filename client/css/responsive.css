@@ -1,0 +1,65 @@
+/* ============================================================
+   BidDrive — responsive.css
+   Mobile & Tablet breakpoints
+============================================================ */
+
+@media (max-width: 900px) {
+  .detail-grid { grid-template-columns: 1fr; }
+  .dash-layout  { grid-template-columns: 1fr; }
+  .sidebar      { position: static; }
+  .analytics-grid { grid-template-columns: repeat(2, 1fr); }
+  .approval-grid  { grid-template-columns: 1fr; }
+  .admin-stat-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 700px) {
+  #navbar { padding: 0 1rem; }
+  .nav-links { display: none; }
+  .logo em { display: none; }
+
+  .hero { padding: 48px 1rem 40px; }
+  .hero h1 { font-size: 1.8rem; }
+  .hero p  { font-size: 0.95rem; }
+  .hero-stats { gap: 20px; }
+  .hero-stat span { font-size: 1.4rem; }
+
+  .search-bar { padding: 14px 1rem; }
+  .search-row { gap: 8px; }
+
+  .main-wrap  { padding: 20px 1rem; }
+  .detail-wrap { padding: 16px 1rem; }
+  .dash-layout  { padding: 16px 1rem; gap: 16px; }
+  .admin-wrap   { padding: 16px 1rem; }
+  .how-wrap     { padding: 16px 1rem; }
+  .notif-wrap   { padding: 16px 1rem; }
+
+  .stat-cards { grid-template-columns: repeat(2, 1fr); }
+  .form-row   { grid-template-columns: 1fr; }
+  .hero-cta   { flex-direction: column; align-items: center; }
+  .btn-lg     { padding: 11px 24px; font-size: 0.95rem; }
+
+  .auction-grid { grid-template-columns: 1fr; }
+  .how-steps    { grid-template-columns: 1fr 1fr; }
+  .analytics-grid { grid-template-columns: 1fr; }
+  .admin-stat-grid { grid-template-columns: repeat(2, 1fr); }
+
+  .admin-tabs { flex-wrap: wrap; width: 100%; }
+  .atab { font-size: 0.78rem; padding: 7px 12px; }
+
+  .modal { margin: 0 10px; }
+  .modal-actions { flex-direction: column; }
+}
+
+@media (max-width: 480px) {
+  .hero h1 { font-size: 1.5rem; }
+  .stat-cards { grid-template-columns: 1fr 1fr; }
+  .how-steps  { grid-template-columns: 1fr; }
+  .role-btns  { flex-direction: column; }
+  .filter-tags { gap: 6px; }
+  .ftag { font-size: 0.72rem; padding: 4px 10px; }
+}
+
+@media (max-width:700px) {
+  .doc-grid, .report-grid { grid-template-columns:1fr; }
+  .escrow-step { grid-template-columns:30px 1fr; }
+}

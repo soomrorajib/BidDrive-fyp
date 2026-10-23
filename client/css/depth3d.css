@@ -1,0 +1,109 @@
+/* ============================================================
+   BidDrive — depth3d.css
+   Site-wide 3D design system.
+
+   Signature element: auction cards tilt in 3D toward your cursor,
+   like picking up a physical item to inspect it before bidding —
+   ties directly into the "inspect before you bid" trust theme of
+   the platform. Everything else (buttons, modals, shadows) stays
+   quieter and more restrained around that one bold interaction.
+============================================================ */
+
+/* ── Tilt-in-3D cards (auction cards) ── */
+.tilt-3d {
+  transform-style: preserve-3d;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+  will-change: transform;
+}
+.tilt-3d.tilting {
+  transition: transform 0.08s ease-out;
+}
+
+/* Layered, physical-feeling shadow instead of a single flat blur */
+.acard {
+  box-shadow:
+    0 1px 2px rgba(20, 18, 14, 0.06),
+    0 8px 20px -6px rgba(20, 18, 14, 0.10);
+}
+.acard.tilting {
+  box-shadow:
+    0 2px 4px rgba(20, 18, 14, 0.08),
+    0 30px 45px -12px rgba(20, 18, 14, 0.28),
+    0 10px 18px -6px rgba(20, 18, 14, 0.16);
+}
+
+/* Content inside the tilted card sits slightly "above" the surface */
+.acard .acard-body { transform: translateZ(18px); transform-style: preserve-3d; }
+.acard .badge-pos  { transform: translateZ(34px); }
+.acard .watchlist-btn { transform: translateZ(34px); }
+.acard .timer-pill { transform: translateZ(34px); }
+
+@media (prefers-reduced-motion: reduce) {
+  .tilt-3d, .tilt-3d.tilting { transition: none; }
+}
+
+/* ── Buttons: subtle tactile press ── */
+.btn {
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.14), 0 3px 8px rgba(0, 0, 0, 0.07);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.2s;
+}
+.btn:active {
+  transform: translateY(1px);
+  box-shadow: 0 0 0 rgba(0, 0, 0, 0.1), 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+.btn-outline { box-shadow: none; } /* ghost buttons on dark hero stay flat */
+
+/* ── Modals: pop in with perspective instead of a flat fade ── */
+.modal {
+  animation: modalPop3D 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-origin: center;
+}
+@keyframes modalPop3D {
+  from { opacity: 0; transform: perspective(800px) translateY(18px) rotateX(6deg) scale(0.96); }
+  to   { opacity: 1; transform: perspective(800px) translateY(0)   rotateX(0)    scale(1); }
+}
+
+/* ── Hero showroom car: gentle continuous 3D turntable rotation ── */
+.hero-3d-stage {
+  position: absolute;
+  right: 4%;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 340px;
+  height: 220px;
+  perspective: 1000px;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.92;
+}
+.hero-3d-car {
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  animation: heroCarTurntable 9s ease-in-out infinite;
+}
+.hero-3d-car svg { width: 100%; height: 100%; filter: drop-shadow(0 30px 24px rgba(0,0,0,0.45)); }
+.hero-3d-platform {
+  position: absolute;
+  bottom: 6px; left: 50%;
+  width: 220px; height: 26px;
+  background: radial-gradient(ellipse at center, rgba(216,90,48,0.28) 0%, rgba(216,90,48,0) 72%);
+  transform: translateX(-50%);
+  border-radius: 50%;
+  animation: heroPlatformPulse 9s ease-in-out infinite;
+}
+@keyframes heroCarTurntable {
+  0%   { transform: rotateY(-18deg) rotateX(4deg); }
+  50%  { transform: rotateY(18deg)  rotateX(2deg); }
+  100% { transform: rotateY(-18deg) rotateX(4deg); }
+}
+@keyframes heroPlatformPulse {
+  0%, 100% { opacity: 0.7; }
+  50%      { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-3d-car, .hero-3d-platform { animation: none; }
+}
+@media (max-width: 900px) {
+  .hero-3d-stage { display: none; } /* keep mobile hero clean, matches existing responsive pattern */
+}

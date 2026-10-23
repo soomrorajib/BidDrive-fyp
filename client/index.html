@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BidDrive – Online Vehicle Auction Platform</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700;9..144,800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+  <link rel="stylesheet" href="css/depth3d.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+
+  <!-- ===================== NAVBAR ===================== -->
+  <nav id="navbar">
+    <div class="logo" onclick="showPage('home')">
+      <div class="logo-icon">
+        <svg viewBox="0 0 24 24" fill="white"><path d="M5 9l3-6h8l3 6-7 11L5 9z"/></svg>
+      </div>
+      Bid<em>Drive</em>
+    </div>
+    <div class="nav-links">
+      <a id="nl-home"      class="active" onclick="showPage('home')">Auctions</a>
+      <a id="nl-watchlist"            onclick="showPage('watchlist')">Watchlist</a>
+      <a id="nl-how"                  onclick="showPage('how')">How It Works</a>
+      <a id="nl-notif"  style="position:relative" onclick="showPage('notif')">
+        Notifications <span class="notif-dot" id="notif-dot"></span>
+      </a>
+    </div>
+    <div class="nav-right">
+      <span id="nav-guest">
+        <button class="nbtn nbtn-ghost"  onclick="showPage('login')">Sign In</button>
+        <button class="nbtn nbtn-brand"  onclick="showPage('signup')">Register</button>
+      </span>
+      <span id="nav-user" style="display:none">
+        <button class="nbtn nbtn-ghost"  onclick="showPage('dashboard')">Dashboard</button>
+        <button class="nbtn nbtn-admin"  onclick="showPage('admin')">Admin</button>
+        <button class="nbtn nbtn-ghost"  onclick="logout()">Sign Out</button>
+      </span>
+    </div>
+  </nav>
+
+  <!-- ===================== PAGES (rendered by JS) ===================== -->
+  <div id="page-home"       class="page active"></div>
+  <div id="page-detail"     class="page"></div>
+  <div id="page-watchlist"  class="page"></div>
+  <div id="page-how"        class="page"></div>
+  <div id="page-notif"      class="page"></div>
+  <div id="page-dashboard"  class="page"></div>
+  <div id="page-admin"      class="page"></div>
+  <div id="page-login"      class="page"></div>
+  <div id="page-signup"     class="page"></div>
+
+  <!-- ===================== BID MODAL ===================== -->
+  <div class="modal-overlay" id="bid-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Confirm Your Bid</h3>
+        <button class="modal-close" onclick="closeModal('bid-modal')">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-info-box">
+          <div class="modal-lbl">Vehicle</div>
+          <div class="modal-vehicle-name" id="modal-vehicle-name"></div>
+          <div class="modal-amount" id="modal-bid-amount"></div>
+          <div class="modal-note">You will be charged only if you win the auction.</div>
+        </div>
+        <p class="modal-desc">By placing this bid you agree to purchase this vehicle if you are the highest bidder when the auction ends. Funds will be held in secure escrow.</p>
+        <div class="modal-actions">
+          <button class="btn btn-gray"  onclick="closeModal('bid-modal')">Cancel</button>
+          <button class="btn btn-brand" onclick="confirmBid()">Confirm Bid</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== BUY NOW MODAL ===================== -->
+  <div class="modal-overlay" id="buynow-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Buy It Now — Confirm Purchase</h3>
+        <button class="modal-close" onclick="closeModal('buynow-modal')">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-info-box green">
+          <div class="modal-vehicle-name" id="modal-buynow-vehicle"></div>
+          <div class="modal-amount green" id="modal-buynow-price"></div>
+        </div>
+        <p class="modal-desc">This will immediately end the auction. Funds will be held in escrow until delivery is confirmed by both parties.</p>
+        <div class="modal-actions">
+          <button class="btn btn-gray"  onclick="closeModal('buynow-modal')">Cancel</button>
+          <button class="btn btn-green" onclick="confirmBuyNow()">Confirm Purchase</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ===================== PRE-BID MODAL ===================== -->
+  <div class="modal-overlay" id="prebid-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Confirm Pre-Bid</h3>
+        <button class="modal-close" onclick="closeModal('prebid-modal')">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-info-box">
+          <div class="modal-lbl">Upcoming Vehicle</div>
+          <div class="modal-vehicle-name" id="modal-prebid-vehicle"></div>
+          <div class="modal-amount" id="modal-prebid-amount"></div>
+          <div class="modal-note">Your bid will activate automatically when the auction goes live.</div>
+        </div>
+        <p class="modal-desc">Pre-bidding is a prototype feature for the proposal. In backend phase it will be stored securely and applied through Socket.IO when auction starts.</p>
+        <div class="modal-actions">
+          <button class="btn btn-gray" onclick="closeModal('prebid-modal')">Cancel</button>
+          <button class="btn btn-brand" onclick="confirmPreBid()">Confirm Pre-Bid</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== DOCUMENT REVIEW MODAL ===================== -->
+  <div class="modal-overlay" id="docs-modal">
+    <div class="modal modal-wide">
+      <div class="modal-header">
+        <h3 id="docs-modal-title">Vehicle Documents</h3>
+        <button class="modal-close" onclick="closeModal('docs-modal')">×</button>
+      </div>
+      <div class="modal-body" id="docs-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- ===================== INSPECTION REPORT MODAL ===================== -->
+  <div class="modal-overlay" id="inspection-modal">
+    <div class="modal modal-wide">
+      <div class="modal-header">
+        <h3>Inspection Report</h3>
+        <button class="modal-close" onclick="closeModal('inspection-modal')">×</button>
+      </div>
+      <div class="modal-body" id="inspection-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- ===================== MANAGE MEDIA MODAL (seller: photos + documents on existing listings) ===================== -->
+  <div class="modal-overlay" id="media-modal">
+    <div class="modal modal-wide">
+      <div class="modal-header">
+        <h3 id="media-modal-title">Manage Photos &amp; Documents</h3>
+        <button class="modal-close" onclick="closeModal('media-modal')">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="card" style="background:var(--surf2);margin-bottom:14px">
+          <div style="font-weight:700;font-size:.9rem;margin-bottom:8px">Vehicle Photos</div>
+          <div id="media-existing-photos" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px"></div>
+          <p style="font-size:.8rem;color:var(--txt2);margin-bottom:10px">Upload real photos of this specific vehicle (JPEG/PNG/WEBP, up to 6 files).</p>
+          <input class="form-input" id="media-photos-input" type="file" accept="image/jpeg,image/png,image/webp" multiple style="margin-bottom:10px">
+          <button class="btn btn-brand" onclick="submitMediaPhotos()">Upload Photos</button>
+          <div id="media-photos-status" style="margin-top:8px;font-size:.8rem"></div>
+        </div>
+
+        <div class="card" style="background:var(--surf2)">
+          <div style="font-weight:700;font-size:.9rem;margin-bottom:8px">Documents</div>
+          <p style="font-size:.8rem;color:var(--txt2);margin-bottom:10px">Each is optional and independent — upload one, all three, or none.</p>
+          <div class="form-group">
+            <label class="form-label">Seller CNIC</label>
+            <input class="form-input" id="media-cnic-input" type="file" accept="image/jpeg,image/png,image/webp,application/pdf">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Registration Book</label>
+            <input class="form-input" id="media-reg-input" type="file" accept="image/jpeg,image/png,image/webp,application/pdf">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Inspection Report</label>
+            <input class="form-input" id="media-insp-input" type="file" accept="image/jpeg,image/png,image/webp,application/pdf">
+          </div>
+          <button class="btn btn-brand" onclick="submitMediaDocuments()">Upload Documents</button>
+          <div id="media-docs-status" style="margin-top:8px;font-size:.8rem"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== FORGOT PASSWORD MODAL ===================== -->
+  <div class="modal-overlay" id="forgot-password-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Reset Your Password</h3>
+        <button class="modal-close" onclick="closeModal('forgot-password-modal')">×</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-desc">Enter your account email and we'll send you a link to reset your password.</p>
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <input class="form-input" id="fp-email" type="email" placeholder="you@example.com">
+        </div>
+        <div id="fp-status" style="font-size:.82rem;margin-bottom:10px"></div>
+        <div class="modal-actions">
+          <button class="btn btn-gray" onclick="closeModal('forgot-password-modal')">Cancel</button>
+          <button class="btn btn-brand" onclick="submitForgotPassword()">Send Reset Link</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== RESET PASSWORD MODAL (opened via emailed link) ===================== -->
+  <div class="modal-overlay" id="reset-password-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Choose a New Password</h3>
+        <button class="modal-close" onclick="closeModal('reset-password-modal')">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label class="form-label">New Password</label>
+          <input class="form-input" id="rp-password" type="password" placeholder="At least 6 characters">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Confirm New Password</label>
+          <input class="form-input" id="rp-password2" type="password" placeholder="Re-enter password">
+        </div>
+        <div id="rp-status" style="font-size:.82rem;margin-bottom:10px"></div>
+        <div class="modal-actions">
+          <button class="btn btn-brand btn-block" onclick="submitResetPassword()">Set New Password</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== TOAST ===================== -->
+  <div id="toast"></div>
+
+  <!-- ===================== JS (load order matters) ===================== -->
+  <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <script src="js/data.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/auctions.js"></script>
+  <script src="js/bidding.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/admin.js"></script>
+  <script src="js/pages.js"></script>
+  <script src="js/tilt3d.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

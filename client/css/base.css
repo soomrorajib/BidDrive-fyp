@@ -1,0 +1,156 @@
+/* ============================================================
+   BidDrive — base.css
+   CSS Custom Properties, Reset, Typography, Navbar
+============================================================ */
+
+:root {
+  --brand:    #D85A30;
+  --brand-d:  #993C1D;
+  --brand-l:  #FAECE7;
+  --brand-l2: #F5C4B3;
+
+  --surf:  #ffffff;
+  --surf2: #F7F6F2;
+  --surf3: #F1EFE8;
+
+  --txt:  #2C2C2A;
+  --txt2: #5F5E5A;
+  --txt3: #888780;
+
+  --bdr:  rgba(0,0,0,0.10);
+  --bdr2: rgba(0,0,0,0.06);
+
+  --green:  #3B6D11;
+  --gbg:    #EAF3DE;
+  --gbg2:   #C0DD97;
+
+  --amber:  #BA7517;
+  --abg:    #FAEEDA;
+
+  --blue:   #185FA5;
+  --bbg:    #E6F1FB;
+
+  --red:    #A32D2D;
+  --rbg:    #FCEBEB;
+
+  --r:  12px;
+  --rs:  8px;
+
+  --ff: 'Fraunces', serif;
+  --fb: 'DM Sans', sans-serif;
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--fb);
+  background: var(--surf2);
+  color: var(--txt);
+  min-height: 100vh;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+a { text-decoration: none; cursor: pointer; }
+
+/* ── Navbar ── */
+#navbar {
+  background: #1e1e1c;
+  padding: 0 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 58px;
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+.logo {
+  font-family: var(--ff);
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  user-select: none;
+}
+.logo em  { color: var(--brand); font-style: normal; }
+.logo-icon {
+  width: 30px; height: 30px;
+  background: var(--brand);
+  border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+}
+.logo-icon svg { width: 16px; height: 16px; }
+
+.nav-links { display: flex; align-items: center; gap: 2px; }
+.nav-links a {
+  color: rgba(255,255,255,0.55);
+  font-size: 0.85rem;
+  font-weight: 500;
+  padding: 6px 13px;
+  border-radius: 6px;
+  transition: all .2s;
+  cursor: pointer;
+  position: relative;
+}
+.nav-links a:hover,
+.nav-links a.active { color: #fff; background: rgba(255,255,255,0.08); }
+
+.notif-dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--red);
+  position: absolute;
+  top: 4px; right: 4px;
+  display: none;
+}
+
+.nav-right { display: flex; gap: 8px; align-items: center; }
+.nav-right > span { display: flex; gap: 8px; }
+
+.nbtn {
+  padding: 7px 16px;
+  border-radius: var(--rs);
+  font-family: var(--fb);
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+  border: none;
+  transition: all .2s;
+}
+.nbtn-ghost {
+  background: rgba(255,255,255,0.08);
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.15);
+}
+.nbtn-ghost:hover  { background: rgba(255,255,255,0.15); }
+.nbtn-brand        { background: var(--brand); color: #fff; }
+.nbtn-brand:hover  { background: var(--brand-d); }
+.nbtn-admin {
+  background: rgba(216,90,48,0.2);
+  color: #F0997B;
+  border: 1px solid rgba(216,90,48,0.35);
+}
+.nbtn-admin:hover  { background: rgba(216,90,48,0.35); }
+
+/* ── Page transitions ── */
+.page { display: none; }
+.page.active { display: block; animation: fadeIn .25s ease; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: .3; }
+}
