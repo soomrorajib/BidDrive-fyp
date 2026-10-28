@@ -90,8 +90,8 @@ async function resolveDispute(req, res) {
 async function getStats(req, res) {
   const [activeListings, liveAuctions, totalUsers, openDisputes] = await Promise.all([
     Vehicle.countDocuments({ status: 'approved' }),
-    Auction.countDocuments({ status: 'live' }),
-    User.countDocuments(),
+    Auction.countDocuments({ status: 'live', endTime: { $gt: new Date() } }),
+    User.countDocuments({ role: { $ne: 'admin' } }),
     Dispute.countDocuments({ status: { $ne: 'Resolved' } }),
   ]);
   res.json({ activeListings, liveAuctions, totalUsers, openDisputes });

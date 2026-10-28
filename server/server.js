@@ -16,6 +16,7 @@ const adminRoutes = require('./routes/admin.routes');
 const notificationRoutes = require('./routes/notifications.routes');
 const transactionRoutes = require('./routes/transactions.routes');
 const priceRoutes = require('./routes/price.routes');
+const statsRoutes = require('./routes/stats.routes');
 
 const app = express();
 const server = http.createServer(app);
@@ -55,6 +56,7 @@ app.use('/api/admin', adminRoutes);
 app.use('/api/notifications', notificationRoutes);
 app.use('/api/transactions', transactionRoutes);
 app.use('/api/price-predict', priceRoutes);
+app.use('/api/stats', statsRoutes);
 
 // ── 404 + error handler ──
 app.use((req, res) => res.status(404).json({ message: 'Route not found.' }));

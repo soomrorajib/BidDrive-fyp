@@ -33,7 +33,7 @@ async function register(req, res) {
       password,
       phone,
       cnic,
-      role: role || 'buyer',
+      role: ['buyer', 'seller', 'both'].includes(role) ? role : 'buyer', // never 'admin' via public signup
       dealerName,
       status: 'pending',
     });

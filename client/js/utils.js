@@ -8,6 +8,15 @@ function fmt(n) {
   return parseInt(n).toLocaleString('en-PK');
 }
 
+/* PKR in short Pakistani units: full amount under 1 lakh, then X.XL / X.XCr */
+function fmtPKRShort(n) {
+  n = Number(n) || 0;
+  const lakhs = Math.round(n / 1e4) / 10;
+  if (n < 1e5) return 'PKR ' + fmt(n);
+  if (lakhs < 100) return 'PKR ' + lakhs.toFixed(1) + 'L';
+  return 'PKR ' + (n / 1e7).toFixed(1) + 'Cr';
+}
+
 function formatTime(sec) {
   if (sec >= 86400) {
     const d = Math.floor(sec / 86400);

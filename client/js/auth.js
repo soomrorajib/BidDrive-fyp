@@ -84,6 +84,7 @@ function loginSuccess(user) {
   currentUser = user;
   document.getElementById('nav-guest').style.display = 'none';
   document.getElementById('nav-user').style.display  = 'flex';
+  document.querySelector('#nav-user .nbtn-admin').style.display = user.role === 'admin' ? '' : 'none';
 
   const av   = document.getElementById('dash-av');
   const name = document.getElementById('dash-name');
@@ -112,6 +113,7 @@ async function restoreSession() {
     currentUser = user;
     document.getElementById('nav-guest').style.display = 'none';
     document.getElementById('nav-user').style.display  = 'flex';
+    document.querySelector('#nav-user .nbtn-admin').style.display = user.role === 'admin' ? '' : 'none';
     loadNotifications();
   } catch (err) {
     clearToken(); // token expired or invalid

@@ -1,0 +1,60 @@
+/* ============================================================
+   BidDrive — theme.css
+   Dark mode overrides + theme toggle button.
+   The default (light) theme lives in the other stylesheets and is
+   untouched; everything below only applies under [data-theme="dark"].
+============================================================ */
+
+/* ── Theme toggle button (navbar) ── */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 10px;
+}
+.theme-toggle svg { width: 16px; height: 16px; margin: 1px 0; }
+.theme-toggle .ic-sun { display: none; }
+[data-theme="dark"] .theme-toggle .ic-sun  { display: block; }
+[data-theme="dark"] .theme-toggle .ic-moon { display: none; }
+
+/* ── Dark tokens ── */
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --brand-l:  #3A2219;
+  --brand-l2: #6B3420;
+
+  --surf:  #232321;
+  --surf2: #1a1a18;
+  --surf3: #2c2c2a;
+
+  --txt:  #EDECE8;
+  --txt2: #B9B8B2;
+  --txt3: #918F88;
+
+  --bdr:  rgba(255,255,255,0.12);
+  --bdr2: rgba(255,255,255,0.07);
+
+  --green:  #97C459;
+  --gbg:    #1F2B14;
+  --gbg2:   #2E4219;
+
+  --amber:  #EF9F27;
+  --abg:    #33260F;
+
+  --blue:   #85B7EB;
+  --bbg:    #14263A;
+
+  --red:    #F09595;
+  --rbg:    #3A1D1D;
+}
+
+/* ── Hardcoded light colors that need a dark counterpart ── */
+[data-theme="dark"] .btn-danger:hover  { background: #4A2323; }
+[data-theme="dark"] .notif-item.unread { background: var(--bbg); }
+[data-theme="dark"] .ai-price-item.main .ai-price-val { color: #F0997B; }
+[data-theme="dark"] .watchlist-btn:not(:hover):not(.on) { color: #2C2C2A; }
+
+/* Solid colored fills with white text keep their original (darker) shade */
+[data-theme="dark"] .seller-av { background: #3B6D11; }
+[data-theme="dark"] #media-existing-photos button { background: #A32D2D !important; }

@@ -68,4 +68,9 @@ window.addEventListener('DOMContentLoaded', async () => {
   startTimers();
   updateNotifDot();
   checkForPasswordResetLink();
+
+  // Keep the hero stats fresh while the home page is open
+  setInterval(() => {
+    if (document.getElementById('page-home').classList.contains('active')) loadHomeStats();
+  }, 30000);
 });

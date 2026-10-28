@@ -145,6 +145,20 @@ async function loadAdminStats() {
   return api('/admin/stats');
 }
 
+/* ── Home page hero stats (public) — on failure the "–" placeholders stay ── */
+async function loadHomeStats() {
+  try {
+    const s = await api('/stats');
+    const set = (id, text) => { const el = document.getElementById(id); if (el) el.textContent = text; };
+    set('hs-sold',  fmt(s.vehiclesSold || 0));
+    set('hs-users', fmt(s.registeredUsers || 0));
+    set('hs-live',  fmt(s.liveAuctions || 0));
+    set('hs-value', fmtPKRShort(s.auctionValue || 0));
+  } catch (err) {
+    console.error('Failed to load stats:', err.message);
+  }
+}
+
 /* ── Notifications ── */
 async function loadNotifications() {
   try {

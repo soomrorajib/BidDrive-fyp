@@ -35,10 +35,10 @@ function renderHome() {
         <button class="btn btn-outline btn-lg" onclick="requireAuth()">List Your Vehicle</button>
       </div>
       <div class="hero-stats">
-        <div class="hero-stat"><span>2,400+</span><p>Vehicles Sold</p></div>
-        <div class="hero-stat"><span>18,000+</span><p>Registered Users</p></div>
-        <div class="hero-stat"><span>94%</span><p>Satisfaction Rate</p></div>
-        <div class="hero-stat"><span>PKR 2.1B+</span><p>Auction Value</p></div>
+        <div class="hero-stat"><span id="hs-sold">–</span><p>Vehicles Sold</p></div>
+        <div class="hero-stat"><span id="hs-users">–</span><p>Registered Users</p></div>
+        <div class="hero-stat"><span id="hs-live">–</span><p>Live Auctions</p></div>
+        <div class="hero-stat"><span id="hs-value">–</span><p>Auction Value</p></div>
       </div>
     </div>
 
@@ -93,6 +93,7 @@ function renderHome() {
     </div>`;
 
   buildAuctionGrid(AUCTIONS);
+  loadHomeStats();
 }
 
 /* ── WATCHLIST ── */
